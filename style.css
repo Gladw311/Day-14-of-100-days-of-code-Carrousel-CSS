@@ -1,0 +1,91 @@
+:root {
+    --card-width: 200px;
+    --card-height: 300px;
+    --carousel-radius: 250px; /* Distance from center to card */
+    --bg-color: #050510; /*Deep tech dark */
+    --neon-gold: #ffd700;
+    --neon-blue: #00f3ff;
+}
+body {
+    background: var(--bg-color);
+    color: white;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family:'Courier New', monospace; /*Tech font */
+    overflow: hidden;
+    margin: 0;
+}
+/*The Container for the 3D space */
+.scene {
+    width: var(--card-width);
+    height: var(--card-height);
+    perspective: 1000px; /*Creates the 3D depth */
+}
+/* The Carousel spinning motor */
+.carousel {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d; /*CRITICAL: Allows 3D children */
+    animation: rotate 15s infinite linear;
+}
+/* Pause on hover to view art */
+.carousel:hover {
+    animation-play-state: paused;
+}
+/*Generic Card Styles*/
+.card {
+    position: absolute;
+    width: var(--card-width);
+    height: var(--card-height);
+    left: 0;
+    top: 0;
+    /*Glassmorphism background for all cards */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+    backface-visibility: visible;
+    background-size: cover;
+    background-position: center;
+}
+.art-content {
+    /*Add a dark overlay to make text readable */
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 12px;
+}
+.art-content h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--neon-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.art-content p {
+    font-size: 0.8rem;
+    color: var(--neon-blue);
+}
+/* THE MATH:
+We have 6 cards. 360 degrees / 6 = 60 degrees.
+We rotate each card by (Index * 60deg) and then push it OUT by the radius (translateZ). */
+.card-1 { transform: rotateY(0deg) translateZ(var(--carousel-radius)); background-image: url('image_0.png'); }
+.card-2 { transform: rotateY(60deg) translateZ(var(--carousel-radius)); background-image: url('image_1.png'); }
+.card-3 { transform: rotateY(120deg) translateZ(var(--carousel-radius)); background-image: url('image_2.png'); }
+
+/* Placeholder Abstract Art using CSS Gradients for the other 3 cards */
+.card-4 { transform: rotateY(180deg) translateZ(var(--carousel-radius)); background: repeating-linear-gradient(45deg, #000, #000 10px, #0f0f20 10px, #0f0f20 20px); border-color: var(--neon-blue); }
+.card-5 { transform: rotateY(240deg) translateZ(var(--carousel-radius)); background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(0,0,0,0.8)); border: 2px solid var(--neon-gold); }
+.card-6 { transform: rotateY(300deg) translateZ(var(--carousel-radius)); background: radial-gradient(circle, transparent 20%, var(--neon-gold) 21%, transparent 22%), radial-gradient(circle, transparent 40%, var(--neon-blue) 41%, transparent 42%), #111; }
+
+/* Animation Keyframes */
+@keyframes rotate {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
